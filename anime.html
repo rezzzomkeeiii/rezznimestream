@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RezzNimeStream - Nonton Anime Sub Indo</title>
+<link rel="stylesheet" href="anime.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="anime.html" class="logo">
+        <i class="fa-solid fa-circle-play"></i>
+        <span>Rezz</span>NimeStream
+      </a>
+      <nav class="tabs">
+        <button class="tab active" data-tab="latest"><i class="fa-solid fa-bolt"></i> Terbaru</button>
+        <button class="tab" data-tab="top"><i class="fa-solid fa-fire"></i> Top 10</button>
+        <button class="tab" data-tab="movies"><i class="fa-solid fa-film"></i> Movies</button>
+        <button class="tab" data-tab="search"><i class="fa-solid fa-magnifying-glass"></i> Cari</button>
+      </nav>
+    </div>
+    <div class="container search-bar-wrap">
+      <form id="search-form" class="search-bar" role="search">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input id="search-input" type="search" placeholder="Cari anime... (mis. Naruto, One Piece)" autocomplete="off" />
+        <button type="submit" class="btn btn-primary search-submit"><i class="fa-solid fa-arrow-right"></i> Cari</button>
+      </form>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <span class="hero-tag"><i class="fa-solid fa-tower-broadcast"></i> Streaming Anime Sub Indo</span>
+        <h1 class="hero-title">Tonton Anime Favoritmu, <span>Tanpa Ribet.</span></h1>
+        <p class="hero-sub">Update episode terbaru tiap hari. Klik judul, pilih server, langsung nonton.</p>
+        <div class="hero-cta">
+          <a href="#latest" class="btn btn-primary"><i class="fa-solid fa-play"></i> Mulai Nonton</a>
+          <a href="#top" class="btn btn-ghost"><i class="fa-solid fa-trophy"></i> Lihat Top 10</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-glow"></div>
+  </section>
+
+  <main class="container">
+    <div id="loading" class="loading"><i class="fa-solid fa-spinner fa-spin"></i> Memuat data anime...</div>
+    <div id="error" class="error hidden"></div>
+
+    <section id="latest" class="tab-content active">
+      <div class="section-head">
+        <h2 class="section-title"><i class="fa-solid fa-bolt"></i> Update Terbaru</h2>
+        <span class="section-sub">Episode baru langsung tayang</span>
+      </div>
+      <div class="grid" id="latest-grid"></div>
+    </section>
+
+    <section id="top" class="tab-content">
+      <div class="section-head">
+        <h2 class="section-title"><i class="fa-solid fa-fire"></i> Top 10 Mingguan</h2>
+        <span class="section-sub">Paling banyak ditonton minggu ini</span>
+      </div>
+      <div class="grid grid-top" id="top-grid"></div>
+    </section>
+
+    <section id="movies" class="tab-content">
+      <div class="section-head">
+        <h2 class="section-title"><i class="fa-solid fa-film"></i> Project Movies</h2>
+        <span class="section-sub">Movie pilihan & upcoming</span>
+      </div>
+      <div class="grid" id="movies-grid"></div>
+    </section>
+    <section id="search" class="tab-content">
+      <div class="section-head">
+        <h2 class="section-title"><i class="fa-solid fa-magnifying-glass"></i> Hasil Pencarian</h2>
+        <span class="section-sub" id="search-sub">Ketik di kolom pencarian di atas</span>
+      </div>
+      <div id="search-status" class="search-status hidden"></div>
+      <div class="grid" id="search-grid"></div>
+    </section>
+  </main>
+
+  <!-- Modal Detail -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <i class="fa-solid fa-circle-play"></i>
+        <span>RezzNimeStream</span>
+      </div>
+      <p>© <span id="year"></span> RezzNimeStream. Untuk tujuan edukasi & hiburan.</p>
+    </div>
+  </footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="anime.js"></script>
+</body>
+</html>
